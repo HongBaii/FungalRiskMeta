@@ -1,8 +1,11 @@
 # FungalRiskMeta
 
+![FungalRiskMeta v1.0](https://img.shields.io/badge/version-v1.0-2563a6)
+![Python 3.8 or later](https://img.shields.io/badge/Python-3.8%2B-3776ab)
+
 **Screening for fungal hazards in aquatic metagenomes**
 
-This repository contains the project overview, interpretation guidelines and references. It does not include the analysis software or reference databases.
+This repository provides documentation only. The software and reference databases are not included.
 
 FungalRiskMeta summarizes three types of evidence from paired-end environmental metagenomes. It reports a composite score for each sample and shows how much each component contributes. Two samples with similar scores can therefore be compared by the evidence underlying those scores.
 
@@ -13,6 +16,35 @@ FungalRiskMeta summarizes three types of evidence from paired-end environmental 
 | **V** · Virulence factors (VF) | Sequence evidence for virulence factor-associated genes |
 
 The composite score is **R = T + A + V**. It summarizes evidence for environmental screening. See [Interpretation and limitations](#interpretation-and-limitations) before comparing samples.
+
+## Contents
+
+- [Key features](#key-features)
+- [Results](#results)
+- [Interpretation and limitations](#interpretation-and-limitations)
+- [Citations and acknowledgements](#citations-and-acknowledgements)
+  - [Databases and priority list](#databases-and-priority-list)
+  - [Software and methods](#software-and-methods)
+- [Contact](#contact)
+- [License](#license)
+
+## Key features
+
+- **Separate component scores.** Compare species priority, AFR and VF evidence alongside the total for each sample.
+- **Taxonomic context.** The report distinguishes the levels of taxonomic support for functional matches.
+- **Traceable results.** Run records document software versions, reference checksums and the parameters used.
+
+## Results
+
+FungalRiskMeta reports one row per input sample, including samples for which analysis failed.
+
+| Output | Contents |
+| --- | --- |
+| `results/scores.tsv` | The three component scores (*T*, *A* and *V*), the composite score (*R*) and detection counts for each sample |
+| Sample-level tables | Species detections, mutation matches, supporting fragments and VF read assignments |
+| `results/run_provenance.json` | Software versions, reference checksums and the parameters used for the analysis |
+
+**Zero and missing scores have different meanings.** A completed analysis with no qualifying evidence yields a score of zero. A failed analysis has status `failed` and blank score fields. Treat these blanks as missing values when comparing samples.
 
 ## Interpretation and limitations
 
@@ -42,7 +74,7 @@ Please cite the databases, software and methods used in your analysis. We thank 
 
 ## Contact
 
-FungalRiskMeta is maintained by Hong Bai. Please use the repository’s Issues tab for questions, bug reports and suggestions. Include the software version and a brief description of the issue. Remove private sample identifiers and local paths before posting.
+Maintained by Hong Bai. For questions, bug reports or suggestions, open a [GitHub issue](https://github.com/HongBaii/FungalRiskMeta/issues). Please omit sensitive details.
 
 ## License
 
