@@ -1,0 +1,35 @@
+schema_version: 1
+method: paper_eukdetect2_translated_afr_species_vf_origin_v2
+execution:
+  parallel_samples: 1
+tools:
+  eukdetect: [eukdetect]
+  diamond: diamond
+eukdetect:
+  fungal_phyla: [Ascomycota, Basidiomycota, Mucoromycota, Chytridiomycota, Zoopagomycota, Blastocladiomycota, Cryptomycota, Microsporidia]
+afr:
+  min_pident: 70
+  min_query_cover: 50
+  min_orf: 40
+  evalue: '1e-5'
+  near_best_percent: 5
+  strict_min_pident: 80
+  strict_min_alignment_aa: 30
+  strict_min_bitscore: 50
+  strict_min_support_reads: 1
+  keep_alignments: false
+  genus_weight: 0.5
+  exclude_engineered_models: true
+  excluded_mutation_groups: []
+vf:
+  min_pident: 90
+  min_query_cover: 50
+  min_orf: 40
+  min_alignment_aa: 40
+  min_bitscore: 60
+  evalue: '1e-5'
+  top_percent: 5
+  compatibility: species
+scoring:
+  priority_weights: {Critical: 3.0, High: 2.0, Medium: 1.0, Non-listed: 0.5}
+  component_weights: {T: 1.0, A: 1.0, V: 1.0}

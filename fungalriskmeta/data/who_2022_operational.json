@@ -1,0 +1,217 @@
+{
+  "version": "WHO_FPPL_2022_paper_operational_v1",
+  "source": "https://www.who.int/publications/i/item/9789240060241",
+  "rules": [
+    {
+      "entry": "Cryptococcus neoformans",
+      "priority": "Critical",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Cryptococcus neoformans"
+      ],
+      "taxids": [
+        "5207"
+      ]
+    },
+    {
+      "entry": "Candida auris",
+      "priority": "Critical",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida auris",
+        "Candidozyma auris"
+      ],
+      "taxids": [
+        "498019"
+      ]
+    },
+    {
+      "entry": "Aspergillus fumigatus",
+      "priority": "Critical",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Aspergillus fumigatus"
+      ],
+      "taxids": [
+        "746128"
+      ]
+    },
+    {
+      "entry": "Candida albicans",
+      "priority": "Critical",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida albicans"
+      ],
+      "taxids": [
+        "5476"
+      ]
+    },
+    {
+      "entry": "Nakaseomyces glabratus",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida glabrata",
+        "Nakaseomyces glabrata",
+        "Nakaseomyces glabratus"
+      ],
+      "taxids": [
+        "5478"
+      ]
+    },
+    {
+      "entry": "Histoplasma spp.",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "genus",
+      "names": [
+        "Histoplasma"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Eumycetoma causative agents",
+      "priority": "High",
+      "quantified": false,
+      "match_rank": "species",
+      "names": [
+        "Eumycetoma causative agents"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Mucorales",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "order",
+      "names": [
+        "Mucorales"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Fusarium spp.",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "genus",
+      "names": [
+        "Fusarium"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Candida tropicalis",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida tropicalis"
+      ],
+      "taxids": [
+        "5482"
+      ]
+    },
+    {
+      "entry": "Candida parapsilosis",
+      "priority": "High",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida parapsilosis"
+      ],
+      "taxids": [
+        "5480"
+      ]
+    },
+    {
+      "entry": "Scedosporium spp.",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "genus",
+      "names": [
+        "Scedosporium"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Lomentospora prolificans",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Lomentospora prolificans"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Coccidioides spp.",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "genus",
+      "names": [
+        "Coccidioides"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Pichia kudriavzevii",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Candida krusei",
+        "Pichia kudriavzeveii",
+        "Pichia kudriavzevii"
+      ],
+      "taxids": [
+        "4909"
+      ]
+    },
+    {
+      "entry": "Cryptococcus gattii",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Cryptococcus gattii"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Talaromyces marneffei",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Talaromyces marneffei"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Pneumocystis jirovecii",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "species",
+      "names": [
+        "Pneumocystis jirovecii"
+      ],
+      "taxids": []
+    },
+    {
+      "entry": "Paracoccidioides spp.",
+      "priority": "Medium",
+      "quantified": true,
+      "match_rank": "genus",
+      "names": [
+        "Paracoccidioides"
+      ],
+      "taxids": []
+    }
+  ]
+}
