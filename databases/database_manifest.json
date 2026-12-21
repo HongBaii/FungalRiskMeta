@@ -1,0 +1,274 @@
+{
+  "release": "fungalriskmeta-frozen-v2-20260929-curated-20261204-r12",
+  "files": {
+    "afr/afr_grouped_targets.faa": "2af04b9a9078ca38774cac0c3cb595cfe19ff8ff2f9cb475531c9ea7ddf4ad42",
+    "afr/protein_mutations.tsv": "6bf728f0f4fa6df42e955ba93bc33aec5be3562310fe0249d7f8b71caa6d7927",
+    "afr/species_gene_manifest.tsv": "06b306f8a152a79a000f6517b35c7d94cc8fdd3218d98b2237b49560b3ecbeac",
+    "vf/vf_direct_nr.faa": "a7fdfe410144a35841a80a7a6d836a8afb0f7b1d1f7e20ec915e0bdac627b544",
+    "vf/vf_direct_nr_catalog.tsv": "80e7e49b5cf9200614f829ce2b02886303009d13a640460f753bce7a0bbd9186"
+  },
+  "upstream_resources": {
+    "AFR": {
+      "resource": "FungAMR",
+      "annotation_db_versions": [
+        "FungAMR_validated_20260902"
+      ],
+      "source_layers": [
+        {
+          "label": "FungAMR_MARDy2_sequence_validated_20260902",
+          "annotation_records": 405
+        },
+        {
+          "label": "FungAMR_NCBI_residue_validated_20260902",
+          "annotation_records": 149
+        },
+        {
+          "label": "FungAMR_v0.6.0_validated_20260902",
+          "annotation_records": 27961
+        }
+      ],
+      "host_annotation": {
+        "source_workbook": "FungAMR_081024.xlsx",
+        "source_sha256": "280a74d1d14511cbd11546be4d6282803e42af5cca9d8c82962d559973c4c6f2",
+        "rows": 28515,
+        "host_counts": {
+          "plant": 269,
+          "human&animal": 28005,
+          "NA": 179,
+          "human&plant": 54,
+          "saprotroph": 8
+        },
+        "status_counts": {
+          "matched": 28336,
+          "unresolved": 179
+        },
+        "match_modes": {
+          "species_gene_substitution_drug_accession": 152,
+          "species_gene_substitution_drug": 28184,
+          "": 179
+        },
+        "unresolved_reasons": {
+          "no_matching_mutation_drug_record": 159,
+          "no_species_match": 7,
+          "composite_record_without_exact_accession": 13
+        },
+        "definition": "Original FungAMR reference-fungus host association, not environmental sample origin",
+        "matching": "Original species, gene/orthologue label, substitution and drug; documented taxonomic equivalents allowed; exact accession resolves gene-label differences and composite records; publication and accession disambiguate source records; unresolved host conflicts receive NA; canonical mutation_group is never used",
+        "annotator_sha256": "357d1046ccf82ba4d8cb4797bfab62c87c57c889b543db93dac183b0e071ce53"
+      },
+      "drug_class_annotation": {
+        "source": {
+          "resource": "FungAMR",
+          "file": "drugs_class.csv",
+          "commit": "76fc9737e3f4799bc25701f12df4dbc5b9c15663",
+          "commit_date": "2025-05-08T13:51:00Z",
+          "url": "https://github.com/Landrylab/FungAMR/blob/76fc9737e3f4799bc25701f12df4dbc5b9c15663/drugs_class.csv",
+          "sha256": "1f6c58b88275631f77d81700959c180ead9420b1ccf3e34002583f4405632dcf",
+          "delimiter": ";",
+          "fields": {
+            "drug": "drug",
+            "class": "drug_class",
+            "usage": "drug_usage"
+          },
+          "missing_value": "NA",
+          "mapping": "Case/whitespace/underscore normalization plus existing curated spelling corrections; no chemical-family inference.",
+          "input_file": "fungamr_drugs_class.csv",
+          "input_sha256": "1f6c58b88275631f77d81700959c180ead9420b1ccf3e34002583f4405632dcf",
+          "matches_frozen_official_snapshot": true
+        },
+        "official_rows": 206,
+        "annotation_rows": 28515,
+        "raw_drug_names": 149,
+        "normalized_drugs": 148,
+        "drug_class_counts": {
+          "SDH inhibitors": 144,
+          "Qo inhibitors": 40,
+          "Squalene epoxidase": 40,
+          "Clinical azoles": 23828,
+          "Tubulin polymerization": 54,
+          "NA": 561,
+          "Agricultural azoles": 121,
+          "Polyenes": 53,
+          "Pyrimidine analogs": 3204,
+          "Echinocandins": 327,
+          "Dicarboximides": 49,
+          "Osmotic signal transduction": 2,
+          "Others": 54,
+          "Actin/myosin/fimbrin function": 16,
+          "DHFR inhibitors": 14,
+          "Kinase inhibitors": 5,
+          "Leucyl-tRNA synthetase": 1,
+          "Topoisomerase inhibitors": 1,
+          "ATPase inhibitors": 1
+        },
+        "drug_usage_counts": {
+          "Agricultural": 406,
+          "Clinical": 27480,
+          "NA": 12,
+          "Experimental": 617
+        },
+        "class_known_rows": 27954,
+        "class_NA_rows": 561,
+        "usage_NA_rows": 12,
+        "all_other_fields_preserved": true
+      }
+    }
+  },
+  "annotation_curation": {
+    "revision": "20261203-r3",
+    "excluded_associations": [
+      {
+        "species": "Colletotrichum_fructicola",
+        "gene": "Beta-tubulin",
+        "accession": "KAE9584010.1",
+        "aa_position": "198",
+        "aa_ref": "E",
+        "aa_alt": "A",
+        "drug": "Carbendazim/Thiophanate-methyl"
+      }
+    ],
+    "drug_name_corrections": {
+      "10-Phenanthroline": "1,10-Phenanthroline",
+      "Geldamycin": "Geldanamycin"
+    },
+    "verified_publications": [
+      {
+        "doi": "10.1038/s41564-024-01811-w",
+        "pmid": "39472696",
+        "title": "Collateral sensitivity counteracts the evolution of antifungal drug resistance in Candida auris",
+        "locator": "Fig. 5",
+        "drug": "Geldanamycin",
+        "evidence": "Collateral sensitivity; not resistance",
+        "excluded_from_AFR_score": true,
+        "associations": [
+          {
+            "gene": "Cyp51",
+            "substitution": "M504I",
+            "RR_AUC": 0.05
+          },
+          {
+            "gene": "Cyp51",
+            "substitution": "M306I",
+            "RR_AUC": 0.14
+          },
+          {
+            "gene": "Erg10",
+            "substitution": "T244N",
+            "RR_AUC": 0.67
+          },
+          {
+            "gene": "Erg12",
+            "substitution": "E18Q",
+            "RR_AUC": 0.8
+          },
+          {
+            "gene": "Erg6",
+            "substitution": "R318I",
+            "RR_AUC": 0.95
+          },
+          {
+            "gene": "Hmg1",
+            "substitution": "R983S",
+            "RR_AUC": 0.58
+          }
+        ]
+      }
+    ],
+    "restored_associations": [
+      {
+        "species": "Candidozyma_auris",
+        "gene": "Cyp51",
+        "accession": "AYN77778.1",
+        "aa_position": "306",
+        "aa_ref": "M",
+        "aa_alt": "I",
+        "drug": "Geldanamycin",
+        "resistance_score": "NA",
+        "susceptibility_score": "-4"
+      }
+    ],
+    "excluded_drug_labels": [
+      "No drug",
+      "Various"
+    ],
+    "host_field": {
+      "definition": "Original FungAMR reference-fungus host association, not environmental sample origin",
+      "missing": "NA",
+      "used_in_scoring": false
+    },
+    "drug_class_field": {
+      "definition": "Official FungAMR class matched by normalized drug name",
+      "missing": "NA",
+      "used_in_scoring": false
+    },
+    "drug_usage_field": {
+      "definition": "Official FungAMR usage matched by normalized drug name",
+      "missing": "NA",
+      "used_in_scoring": false
+    },
+    "engineered_model_field": {
+      "definition": "Reviewed cross-species counterpart reconstruction in the annotated species/protein. true is an environmental-screening exclusion; false is not proof of natural origin. Do not infer flags from gene-family coordinates, laboratory strain labels, mutagenesis methods or heterologous expression alone.",
+      "values": [
+        "true",
+        "false"
+      ],
+      "true_annotations": 45,
+      "true_native_variants": 26,
+      "false_annotations": 28470,
+      "used_for_envs_filter": true
+    }
+  },
+  "vf_catalog_schema": {
+    "columns": [
+      "nr_target_id",
+      "sources",
+      "source_ids",
+      "species",
+      "genes",
+      "sequence_length"
+    ],
+    "omitted_columns": [
+      "source_count",
+      "member_count",
+      "pubmed_ids",
+      "sequence_sha256"
+    ],
+    "targets": 1292,
+    "note": "Full per-target counts, literature IDs and sequence hashes are retained in private author build records; sequence FASTA and source mapping are unchanged."
+  },
+  "public_vf_files": [
+    "vf/vf_direct_nr.faa",
+    "vf/vf_direct_nr_catalog.tsv"
+  ],
+  "annotation_build": {
+    "engineered_model_annotation": {
+      "rules_sha256": "ac4928c14930539aa136d2b462c2ea711231ea88306b8f3ad7f911f13a79ecea",
+      "rows": 28515,
+      "engineered_model_counts": {
+        "false": 28470,
+        "true": 45
+      },
+      "reviewed_variant_rules": 30,
+      "reviewed_on": "2026-12-04",
+      "status_counts": {
+        "unflagged_or_preserved": 28460,
+        "reviewed_rule": 55
+      },
+      "matching_keys": [
+        "species",
+        "gene",
+        "accession",
+        "aa_position",
+        "aa_ref",
+        "aa_alt"
+      ],
+      "matching_independent_of_drug": true,
+      "canonical_homology_groups_used": false,
+      "definition": "Reviewed cross-species counterpart reconstruction in the annotated species/protein. true is an environmental-screening exclusion; false is not proof of natural origin. Do not infer flags from gene-family coordinates, laboratory strain labels, mutagenesis methods or heterologous expression alone."
+    }
+  },
+  "analysis_modes": {
+    "envs": "Exclude engineered_model=true before canonical grouping and species preference",
+    "all": "No engineered-model exclusion; strict, taxonomic and curated-evidence filters still apply"
+  }
+}
