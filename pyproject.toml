@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fungalriskmeta"
+version = "1.0.0"
+description = "Component-resolved fungal metagenomic risk assessment toolkit."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["PyYAML>=6.0"]
+authors = [
+  {name = "Hong Bai"},
+]
+
+[project.scripts]
+fungalriskmeta = "fungalriskmeta.cli:main"
+
+[tool.setuptools]
+packages = ["fungalriskmeta"]
+
+[tool.setuptools.package-data]
+fungalriskmeta = ["data/*.yaml", "data/*.json"]
