@@ -7,6 +7,8 @@
 
 <p align="center"><strong>Fungal surveillance in environmental metagenomes</strong></p>
 <p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#using-the-example">Example</a> ·
   <a href="#understanding-the-score">Scoring</a> ·
   <a href="#results">Results</a> ·
   <a href="docs/workflow.md">Workflow guide</a> ·
@@ -22,7 +24,27 @@
 
 Two samples can have similar scores for different reasons. FungalRiskMeta reports each component separately so you can see which evidence contributes most to a sample’s score and prioritise samples for follow-up.
 
-This repository includes the [v1.0 software](fungalriskmeta/), [reference data](databases/) and an [example sample table](samples.tsv). See the [workflow guide](docs/workflow.md) for the scope of the release.
+## Download
+
+**[Download ZIP](https://github.com/HongBaii/FungalRiskMeta/archive/refs/heads/main.zip)** · [Browse the source](fungalriskmeta/) · [View the sample table](samples.tsv)
+
+The ZIP contains the current `main` branch. Extract it and open `README.md` in the top-level folder. If you use Git, you can also download a working copy with the following command.
+
+```bash
+git clone https://github.com/HongBaii/FungalRiskMeta.git
+```
+
+The archive includes the Python source, [environment definition](environment.yml), [AFR and VF reference files](databases/) and documentation. The EukDetect2 marker database and sequencing reads are separate. The paths in `samples.tsv` are placeholders, so the file alone is not a runnable dataset.
+
+## Using the example
+
+You can explore the score without installing software or downloading sequencing data. Open the [illustrative results table](docs/example_scores.tsv) in GitHub or a spreadsheet. It contains fictional values and a subset of the report columns.
+
+1. **Check status.** Sample D failed. Its blank fields represent missing information. Sample C completed with a score of zero.
+2. **Compare totals.** Samples A and B both have an `evidence_score` of 6.
+3. **Read across the components.** Most of A’s score comes from species priority (*T*). Most of B’s comes from virulence factor evidence (*V*). Equal totals can therefore describe different evidence profiles.
+
+For an existing analysis, open `results/scores.tsv` and use the [workflow guide](docs/workflow.md) to interpret the sample reports and provenance record.
 
 ## Understanding the score
 

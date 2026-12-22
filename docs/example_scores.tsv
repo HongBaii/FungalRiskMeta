@@ -1,0 +1,5 @@
+sample_name	status	T	A	V	evidence_score
+A	completed	5	1	0	6
+B	completed	1	0	5	6
+C	completed	0	0	0	0
+D	failed	""	""	""	""
