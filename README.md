@@ -86,7 +86,7 @@ Check that the package version and installation location match the environment y
 python -m fungalriskmeta --help
 ```
 
-Download and install EukDetect2 and its marker database from the [official EukDetect repository](https://github.com/allind/EukDetect#database-installation), and cite EukDetect as requested there. Specify the installed marker database with `--euk-db`; it is not redistributed or linked into our database directory. `--dbdir` contains only the authors' AFR/VF reference release and supporting metadata. Default analysis parameters are packaged with FungalRiskMeta, so users need not write a configuration file. See [database preparation and usage](docs/workflow.md) for details. Do not substitute the older development database under `resources/amr_db_v2/`.
+Download and install EukDetect2 and its marker database from the [official EukDetect repository](https://github.com/allind/EukDetect#database-installation), and cite EukDetect as requested there. Specify the installed marker database with `--euk-db`; it is not redistributed or linked into our database directory. `--dbdir` contains only the authors' AFR/VF reference release and supporting metadata. Default analysis parameters are packaged with FungalRiskMeta, so users need not write a configuration file. See the [workflow guide](docs/workflow.md) for an overview of the release, output files and score interpretation.
 
 ## Sample table
 
