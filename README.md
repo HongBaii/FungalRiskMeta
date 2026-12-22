@@ -8,6 +8,8 @@
 <p align="center"><strong>Fungal surveillance in environmental metagenomes</strong></p>
 <p align="center">
   <a href="#download">Download</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#sample-table">Sample table</a> ·
   <a href="#using-the-example">Example</a> ·
   <a href="#understanding-the-score">Scoring</a> ·
   <a href="#results">Results</a> ·
@@ -35,6 +37,51 @@ git clone https://github.com/HongBaii/FungalRiskMeta.git
 ```
 
 The archive includes the Python source, [environment definition](environment.yml), [AFR and VF reference files](databases/) and documentation. The EukDetect2 marker database and sequencing reads are separate. The paths in `samples.tsv` are placeholders, so the file alone is not a runnable dataset.
+
+## Installation
+
+The Python package requires Python 3.8 or later. The supplied [Conda environment](environment.yml) specifies Python 3.10. If you only want to explore an example report, skip to [Using the example](#using-the-example).
+
+### Set up the environment
+
+Open a terminal in the folder containing `pyproject.toml` and `environment.yml`. After cloning, this is `cd FungalRiskMeta`. For a ZIP download, open the extracted folder instead. With Conda installed, create the environment once and activate it.
+
+```bash
+conda env create -f environment.yml
+conda activate fungalriskmeta
+```
+
+In a new terminal session, repeat only the activation command. If you already have a compatible environment, activate it and proceed to the package installation.
+
+### Install and check the package
+
+Run these commands from the repository root. The dot tells pip to install the package from the current folder.
+
+```bash
+python -m pip install .
+python -m pip show fungalriskmeta
+fungalriskmeta --help
+```
+
+Check that the package version and installation location match the environment you intended to use. If the shell cannot find the command, try the Python module entry point in the same environment.
+
+```bash
+python -m fungalriskmeta --help
+```
+
+The help screen checks that the command line opens. It does not verify external programs or reference data. The Python installer does not download the separate EukDetect2 marker database.
+
+## Sample table
+
+Open [samples.tsv](samples.tsv) as a tab-separated text file. Each row represents one sample. Keep the header and column order shown below.
+
+| Column | Meaning |
+| --- | --- |
+| `sample_name` | Unique sample identifier used in the results |
+| `reads1` | Path to the first file of the paired reads |
+| `reads2` | Path to the second file of the paired reads |
+
+The example illustrates plain FASTQ and gzip-compressed FASTQ filenames. The paths beginning with `/path/to/` are illustrative. When saving the table from a spreadsheet, choose tab-separated text to preserve the three columns.
 
 ## Using the example
 
