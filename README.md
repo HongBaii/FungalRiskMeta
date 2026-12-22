@@ -171,4 +171,4 @@ Copyright © 2026 Hong Bai. All rights reserved.
 
 For permission requests, please [contact the maintainer](#contact).
 
-Third-party software and databases remain subject to their respective licences and terms of use.
+Third-party resources retain their original licences.
