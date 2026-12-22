@@ -169,6 +169,6 @@ Maintained by Hong Bai. For questions, bug reports or suggestions, open a [GitHu
 
 Copyright © 2026 Hong Bai. All rights reserved.
 
-No open-source licence is currently offered for new contributions to FungalRiskMeta. Previously granted licences remain in effect for the material they cover. For permission requests, please [contact the maintainer](#contact).
+For permission requests, please [contact the maintainer](#contact).
 
 Third-party software and databases remain subject to their respective licences and terms of use.
