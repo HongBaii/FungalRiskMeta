@@ -7,12 +7,13 @@
 
 <p align="center"><strong>Fungal surveillance in environmental metagenomes</strong></p>
 <p align="center">
+  <a href="#understanding-the-score">Scoring</a> ·
   <a href="#download">Download</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#sample-table">Sample table</a> ·
-  <a href="#using-the-example">Example</a> ·
-  <a href="#understanding-the-score">Scoring</a> ·
+  <a href="#run-the-complete-analysis">Run</a> ·
   <a href="#results">Results</a> ·
+  <a href="#example-results-and-interpretation">Example</a> ·
   <a href="docs/workflow.md">Workflow guide</a> ·
   <a href="#interpretation-and-limitations">Limitations</a> ·
   <a href="#citations-and-acknowledgements">Citations</a> ·
@@ -22,19 +23,19 @@
 ![FungalRiskMeta v1.0](https://img.shields.io/badge/version-v1.0-2563a6)
 ![Python 3.8 or later](https://img.shields.io/badge/Python-3.8%2B-3776ab)
 
-**FungalRiskMeta** screens paired-end metagenomes for fungal taxa, antifungal resistance (AFR)-associated substitutions and virulence factor (VF)-associated sequences. It compares functional matches with fungi detected by EukDetect2 in the same sample.
+**FungalRiskMeta** screens paired-end environmental metagenomes for fungal taxa, antifungal resistance (AFR)-associated substitutions and virulence factor (VF)-associated sequences. It assesses taxonomic support for functional matches using fungi detected by EukDetect2 in the same sample.
 
-Two samples can have similar scores for different reasons. FungalRiskMeta reports each component separately so you can see which evidence contributes most to a sample’s score and prioritise samples for follow-up.
+FungalRiskMeta reports each component alongside a composite screening score to help researchers compare aquatic environments and prioritise samples for confirmatory analysis.
 
-## Run the complete analysis
+## Understanding the score
 
-```bash
-fungalriskmeta --samples samples.tsv --dbdir /path/to/databases --euk-db /path/to/eukdetect_database --outdir results --threads 20
-```
+The composite screening score **R = T + A + V** is reported as `evidence_score` in the results table.
 
-Input reads should already be quality controlled. See the [sample table](#sample-table) for an example and column definitions.
-
-Relative paths resolve from the sample-table directory. Original reads are retained. The command counts reads/bases, runs EukDetect2 and AFR/VF screening, evaluates compatibility and calculates scores. Repeating the command resumes completed compatible stages.
+| Component | Evidence | Contribution to the score |
+| --- | --- | --- |
+| **T** · WHO-weighted species priority | Fungal abundance (RPKSB) and the World Health Organization (WHO) fungal priority pathogens list | Log-transformed abundance is weighted by species priority and summed across taxa. |
+| **A** · AFR evidence | Fragments supporting AFR-associated substitutions | Fragments passing strict filters are deduplicated within canonical mutation groups. Species-level support receives full weight (1.0) and genus-only support receives half weight (0.5). |
+| **V** · VF evidence | Sequences matching VF-associated genes | Only species-level support qualifies. Each read end is assigned to a single target before normalisation and log transformation. |
 
 ## Download
 
@@ -50,7 +51,7 @@ The archive includes the Python source, [environment definition](environment.yml
 
 ## Installation
 
-The Python package requires Python 3.8 or later. The supplied [Conda environment](environment.yml) specifies Python 3.10. If you only want to explore an example report, skip to [Using the example](#using-the-example).
+The Python package requires Python 3.8 or later. The supplied [Conda environment](environment.yml) specifies Python 3.10. You can [explore the example results](#example-results-and-interpretation) without installing the software.
 
 ### Set up the environment
 
@@ -99,37 +100,36 @@ SAMPLE_02	/path/to/SAMPLE_02_clean_1.fastq.gz	/path/to/SAMPLE_02_clean_2.fastq.g
 
 Keep the header and column order shown above. If you use a spreadsheet, save the file as tab-separated text.
 
-## Using the example
+## Run the complete analysis
 
-You can explore the score without installing software or downloading sequencing data. Open the [illustrative results table](docs/example_scores.tsv) in GitHub or a spreadsheet. It contains fictional values and a subset of the report columns.
+```bash
+fungalriskmeta --samples samples.tsv --dbdir /path/to/databases --euk-db /path/to/eukdetect_database --outdir results --threads 20
+```
 
-1. **Check status.** Sample D failed. Its blank fields represent missing information. Sample C completed with a score of zero.
-2. **Compare totals.** Samples A and B both have an `evidence_score` of 6.
-3. **Read across the components.** Most of A’s score comes from species priority (*T*). Most of B’s comes from virulence factor evidence (*V*). Equal totals can therefore describe different evidence profiles.
+Input reads should already be quality controlled. See the [sample table](#sample-table) for an example and column definitions.
 
-For an existing analysis, open `results/scores.tsv` and use the [workflow guide](docs/workflow.md) to interpret the sample reports and provenance record.
-
-## Understanding the score
-
-The composite evidence score is **R = T + A + V**. The results table reports *R* as `evidence_score`.
-
-| Component | Evidence | How it contributes |
-| --- | --- | --- |
-| **T** · Taxonomy | Fungal abundance and World Health Organization (WHO) priority | Fungal abundance (RPKSB) is log-transformed, weighted by species priority and summed across taxa. |
-| **A** · Antifungal resistance | Fragments supporting resistance-associated substitutions | Fragments passing strict filters are deduplicated within canonical mutation groups. Species-level support receives full weight (1.0) and genus-only support receives half weight (0.5). |
-| **V** · Virulence factors | Sequences matching VF-associated genes | Only species-level support qualifies. Each read end is assigned to a single target before normalisation and log transformation. |
+Relative paths resolve from the sample-table directory. Original reads are retained. The command counts reads/bases, runs EukDetect2 and AFR/VF screening, evaluates compatibility and calculates scores. Repeating the command resumes completed compatible stages.
 
 ## Results
 
-FungalRiskMeta reports one row per input sample, including samples for which analysis failed.
+The summary table contains one row per input sample.
 
 | Output | Contents |
 | --- | --- |
-| `results/scores.tsv` | The three component scores (*T*, *A* and *V*), the composite score (*R*) and detection counts for each sample |
+| `results/scores.tsv` | The three component scores (*T*, *A* and *V*), the composite screening score (*R*) and detection counts for each sample |
 | Sample-level tables | Species detections, mutation matches, supporting fragments and VF read assignments |
 | `results/run_provenance.json` | Software versions, reference checksums and the parameters used for the analysis |
 
-**Zero and missing scores have different meanings.** A completed analysis with no qualifying evidence yields a score of zero. A failed analysis has status `failed` and blank score fields. Treat these blanks as missing values when comparing samples.
+A completed sample with no qualifying evidence receives a score of zero. A failed analysis has status `failed` and blank score fields. Treat these blanks as missing values.
+
+### Example results and interpretation
+
+The [illustrative results table](docs/example_scores.tsv) uses fictional values and a subset of the output columns.
+
+- **Samples A and B** both score 6. Species priority (*T*) contributes 5 points in A, whereas VF evidence (*V*) contributes 5 points in B.
+- **Sample C** scored zero. **Sample D** failed and should be excluded from the denominator when calculating detection frequency.
+
+See the [workflow guide](docs/workflow.md) for guidance on comparing sample groups and interpreting the provenance record.
 
 ## Interpretation and limitations
 
