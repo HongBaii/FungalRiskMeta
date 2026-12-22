@@ -141,6 +141,10 @@ See the [workflow guide](docs/workflow.md) for guidance on comparing sample grou
 
 Please cite the databases, software and methods used in your analysis. We thank the teams who developed and maintain these resources.
 
+### Citing FungalRiskMeta
+
+Until the associated article is published, please cite FungalRiskMeta using the [GitHub repository URL](https://github.com/HongBaii/FungalRiskMeta) and specify the software version or commit identifier used in your analysis. Please also cite the original article once published.
+
 ### Databases and priority list
 
 - **FungAMR (ChroQueTas)** — Bédard, C. *et al.* [FungAMR: a comprehensive database for investigating fungal mutations associated with antimicrobial resistance](https://doi.org/10.1038/s41564-025-02084-7). *Nat. Microbiol.* **10**, 2338–2352 (2025).
