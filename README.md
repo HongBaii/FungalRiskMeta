@@ -26,6 +26,23 @@
 
 Two samples can have similar scores for different reasons. FungalRiskMeta reports each component separately so you can see which evidence contributes most to a sample’s score and prioritise samples for follow-up.
 
+## Run the complete analysis
+
+```bash
+fungalriskmeta --samples samples.tsv --dbdir /path/to/databases --euk-db /path/to/eukdetect_database --outdir results --threads 20
+```
+
+Input reads should already be quality controlled. `samples.tsv` contains:
+
+```tsv
+sample_name	reads1	reads2
+SAMPLE_01	/path/to/SAMPLE_01_clean_1.fastq	/path/to/SAMPLE_01_clean_2.fastq
+SAMPLE_02	/path/to/SAMPLE_02_clean_1.fastq.gz	/path/to/SAMPLE_02_clean_2.fastq.gz
+```
+
+Plain and gzip FASTQ are accepted. Relative paths resolve from the sample-table directory. Original reads are retained. The command counts reads/bases, runs EukDetect2 and AFR/VF screening, evaluates compatibility and calculates scores. Repeating the command resumes completed compatible stages.
+
+
 ## Download
 
 **[Download ZIP](https://github.com/HongBaii/FungalRiskMeta/archive/refs/heads/main.zip)** · [Browse the source](fungalriskmeta/) · [View the sample table](samples.tsv)
