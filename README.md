@@ -72,7 +72,7 @@ In a new terminal session, repeat only the activation command. If you already ha
 
 ### Install and check the package
 
-Run these commands from the repository root. The dot tells pip to install the package from the current folder.
+Install into an environment with EukDetect2 and DIAMOND:
 
 ```bash
 python -m pip install .
@@ -86,7 +86,7 @@ Check that the package version and installation location match the environment y
 python -m fungalriskmeta --help
 ```
 
-The help screen checks that the command line opens. It does not verify external programs or reference data. The Python installer does not download the separate EukDetect2 marker database.
+Download and install EukDetect2 and its marker database from the [official EukDetect repository](https://github.com/allind/EukDetect#database-installation), and cite EukDetect as requested there. Specify the installed marker database with `--euk-db`; it is not redistributed or linked into our database directory. `--dbdir` contains only the authors' AFR/VF reference release and supporting metadata. Default analysis parameters are packaged with FungalRiskMeta, so users need not write a configuration file. See [database preparation and usage](docs/workflow.md) for details. Do not substitute the older development database under `resources/amr_db_v2/`.
 
 ## Sample table
 
