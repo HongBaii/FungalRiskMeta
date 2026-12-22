@@ -32,16 +32,9 @@ Two samples can have similar scores for different reasons. FungalRiskMeta report
 fungalriskmeta --samples samples.tsv --dbdir /path/to/databases --euk-db /path/to/eukdetect_database --outdir results --threads 20
 ```
 
-Input reads should already be quality controlled. `samples.tsv` contains:
+Input reads should already be quality controlled. See the [sample table](#sample-table) for an example and column definitions.
 
-```tsv
-sample_name	reads1	reads2
-SAMPLE_01	/path/to/SAMPLE_01_clean_1.fastq	/path/to/SAMPLE_01_clean_2.fastq
-SAMPLE_02	/path/to/SAMPLE_02_clean_1.fastq.gz	/path/to/SAMPLE_02_clean_2.fastq.gz
-```
-
-Plain and gzip FASTQ are accepted. Relative paths resolve from the sample-table directory. Original reads are retained. The command counts reads/bases, runs EukDetect2 and AFR/VF screening, evaluates compatibility and calculates scores. Repeating the command resumes completed compatible stages.
-
+Relative paths resolve from the sample-table directory. Original reads are retained. The command counts reads/bases, runs EukDetect2 and AFR/VF screening, evaluates compatibility and calculates scores. Repeating the command resumes completed compatible stages.
 
 ## Download
 
@@ -90,7 +83,13 @@ Download and install EukDetect2 and its marker database from the [official EukDe
 
 ## Sample table
 
-Open [samples.tsv](samples.tsv) as a tab-separated text file. Each row represents one sample. Keep the header and column order shown below.
+The tab-separated file [samples.tsv](samples.tsv) contains one row per sample. The example shows both plain and gzip-compressed FASTQ filenames.
+
+```tsv
+sample_name	reads1	reads2
+SAMPLE_01	/path/to/SAMPLE_01_clean_1.fastq	/path/to/SAMPLE_01_clean_2.fastq
+SAMPLE_02	/path/to/SAMPLE_02_clean_1.fastq.gz	/path/to/SAMPLE_02_clean_2.fastq.gz
+```
 
 | Column | Meaning |
 | --- | --- |
@@ -98,7 +97,7 @@ Open [samples.tsv](samples.tsv) as a tab-separated text file. Each row represent
 | `reads1` | Path to the first file of the paired reads |
 | `reads2` | Path to the second file of the paired reads |
 
-The example illustrates plain FASTQ and gzip-compressed FASTQ filenames. The paths beginning with `/path/to/` are illustrative. When saving the table from a spreadsheet, choose tab-separated text to preserve the three columns.
+Keep the header and column order shown above. If you use a spreadsheet, save the file as tab-separated text.
 
 ## Using the example
 
