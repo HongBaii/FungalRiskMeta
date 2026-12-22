@@ -165,6 +165,10 @@ Until the associated article is published, please cite FungalRiskMeta using the 
 
 Maintained by Hong Bai. For questions, bug reports or suggestions, open a [GitHub issue](https://github.com/HongBaii/FungalRiskMeta/issues). Please omit sensitive details.
 
-## License
+## Copyright and permissions
 
-Third-party software and databases are subject to their respective licenses and terms of use.
+Copyright © 2026 Hong Bai. All rights reserved.
+
+No open-source licence is currently offered for new contributions to FungalRiskMeta. Previously granted licences remain in effect for the material they cover. For permission requests, please [contact the maintainer](#contact).
+
+Third-party software and databases remain subject to their respective licences and terms of use.
