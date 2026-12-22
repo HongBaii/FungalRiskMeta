@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-labelledby="title">
+<title id="title">FungalRiskMeta</title>
+<defs>
+  <linearGradient id="sea" x1="0" y1="0" x2="0.72" y2="1">
+    <stop stop-color="#22CBB7"/><stop offset="1" stop-color="#007B88"/>
+  </linearGradient>
+  <linearGradient id="depth" x1="0" y1="0" x2="1" y2="0.2">
+    <stop stop-color="#007D95"/><stop offset="1" stop-color="#16416C"/>
+  </linearGradient>
+</defs>
+<g id="symbol">
+ <path fill="url(#sea)" d="M105 9Q112 1 119 9C145 41 195 88 195 132Q195 135 194.7 138C160 124 139 138 113 149C82 163 56 164 30 145C21 95 74 47 105 9Z"/>
+ <path fill="url(#depth)" d="M32 159C60 176 92 171 120 158C146 146 168 138 193 150C186 189 152 216 112 216C75 216 43 192 32 159Z"/>
+ <g fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round">
+  <path d="M106 140C114 114 105 90 114 67M109 125C111 111 126 98 142 95M107 136C98 122 85 127 77 106"/>
+ </g>
+ <circle fill="#fff" cx="76" cy="101" r="10.5"/>
+ <circle fill="#fff" cx="146" cy="94" r="11.5"/>
+ <circle fill="#fff" cx="115" cy="63" r="13.5"/>
+ <circle fill="#FFB952" cx="165" cy="40" r="10"/>
+ <circle fill="#20B9AC" cx="184" cy="65" r="6"/>
+</g>
+</svg>

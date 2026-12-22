@@ -1,38 +1,38 @@
-# FungalRiskMeta
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/fungalriskmeta-dark.svg">
+    <img src="docs/assets/fungalriskmeta.svg" width="760" alt="FungalRiskMeta">
+  </picture>
+</h1>
+
+<p align="center"><strong>Fungal surveillance in environmental metagenomes</strong></p>
+<p align="center">
+  <a href="#understanding-the-score">Scoring</a> ·
+  <a href="#results">Results</a> ·
+  <a href="docs/workflow.md">Workflow guide</a> ·
+  <a href="#interpretation-and-limitations">Limitations</a> ·
+  <a href="#citations-and-acknowledgements">Citations</a> ·
+  <a href="#contact">Contact</a>
+</p>
 
 ![FungalRiskMeta v1.0](https://img.shields.io/badge/version-v1.0-2563a6)
 ![Python 3.8 or later](https://img.shields.io/badge/Python-3.8%2B-3776ab)
 
-**Screening for fungal hazards in aquatic metagenomes**
+**FungalRiskMeta** screens paired-end metagenomes for fungal taxa, antifungal resistance (AFR)-associated substitutions and virulence factor (VF)-associated sequences. It compares functional matches with fungi detected by EukDetect2 in the same sample.
 
-This repository provides documentation only. The software and reference databases are not included.
+Two samples can have similar scores for different reasons. FungalRiskMeta reports each component separately so you can see which evidence contributes most to a sample’s score and prioritise samples for follow-up.
 
-FungalRiskMeta summarizes three types of evidence from paired-end environmental metagenomes. It reports a composite score for each sample and shows how much each component contributes. Two samples with similar scores can therefore be compared by the evidence underlying those scores.
+This repository includes the [v1.0 software](fungalriskmeta/), [reference data](databases/) and an [example sample table](samples.tsv). See the [workflow guide](docs/workflow.md) for the scope of the release.
 
-| Component | What it represents |
-| --- | --- |
-| **T** · Species priority | Fungal marker abundance weighted by species priority using the World Health Organization (WHO) fungal priority pathogens list |
-| **A** · Antifungal resistance (AFR) | Sequence evidence for amino acid substitutions associated with antifungal resistance |
-| **V** · Virulence factors (VF) | Sequence evidence for virulence factor-associated genes |
+## Understanding the score
 
-The composite score is **R = T + A + V**. It summarizes evidence for environmental screening. See [Interpretation and limitations](#interpretation-and-limitations) before comparing samples.
+The composite evidence score is **R = T + A + V**. The results table reports *R* as `evidence_score`.
 
-## Contents
-
-- [Key features](#key-features)
-- [Results](#results)
-- [Interpretation and limitations](#interpretation-and-limitations)
-- [Citations and acknowledgements](#citations-and-acknowledgements)
-  - [Databases and priority list](#databases-and-priority-list)
-  - [Software and methods](#software-and-methods)
-- [Contact](#contact)
-- [License](#license)
-
-## Key features
-
-- **Separate component scores.** Compare species priority, AFR and VF evidence alongside the total for each sample.
-- **Taxonomic context.** The report distinguishes the levels of taxonomic support for functional matches.
-- **Traceable results.** Run records document software versions, reference checksums and the parameters used.
+| Component | Evidence | How it contributes |
+| --- | --- | --- |
+| **T** · Taxonomy | Fungal abundance and World Health Organization (WHO) priority | Fungal abundance (RPKSB) is log-transformed, weighted by species priority and summed across taxa. |
+| **A** · Antifungal resistance | Fragments supporting resistance-associated substitutions | Fragments passing strict filters are deduplicated within canonical mutation groups. Species-level support receives full weight (1.0) and genus-only support receives half weight (0.5). |
+| **V** · Virulence factors | Sequences matching VF-associated genes | Only species-level support qualifies. Each read end is assigned to a single target before normalisation and log transformation. |
 
 ## Results
 
